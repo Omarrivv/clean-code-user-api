@@ -56,8 +56,8 @@
 ### Clonar y Ejecutar
 ```bash
 # Clonar el repositorio
-git clone https://github.com/ValeryChumpitaz/crud-user-spring-boot.git
-cd crud-user-spring-boot
+git clone https://github.com/Omarrivv/clean-code-user-api.git
+cd clean-code-user-api
 
 # Compilar el proyecto
 mvn clean compile
@@ -211,9 +211,9 @@ Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) par
 
 ## 📞 Contacto
 
-**Valery Chumpitaz** - [@ValeryChumpitaz](https://github.com/ValeryChumpitaz)
+**Omar Rivera** - [@Omarrivv](https://github.com/Omarrivv)
 
-🔗 **Link del Proyecto**: [https://github.com/ValeryChumpitaz/crud-user-spring-boot](https://github.com/ValeryChumpitaz/crud-user-spring-boot)
+🔗 **Link del Proyecto**: [https://github.com/Omarrivv/clean-code-user-api](https://github.com/Omarrivv/clean-code-user-api)
 
 ---
 

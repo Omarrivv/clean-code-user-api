@@ -50,7 +50,7 @@ git commit -m "🎉 Initial commit: Refactored CRUD User API with Clean Code pra
 
 ### 5. Crear el repositorio en GitHub
 Ve a https://github.com/new y crea un repositorio con:
-- **Nombre**: `crud-user-spring-boot`
+- **Nombre**: `clean-code-user-api`
 - **Descripción**: `🚀 RESTful API para gestión de usuarios desarrollada con Spring Boot. Proyecto refactorizado aplicando Clean Code, SOLID principles, y buenas prácticas de desarrollo. Incluye cobertura de pruebas con JaCoCo.`
 - **Público/Privado**: Tu elección
 - ❌ **NO** inicializar con README (ya tienes uno)
@@ -59,7 +59,8 @@ Ve a https://github.com/new y crea un repositorio con:
 
 ### 6. Conectar con el repositorio remoto
 ```bash
-git remote add origin https://github.com/ValeryChumpitaz/crud-user-spring-boot.git
+# 3. Crear y conectar repositorio remoto
+git remote add origin https://github.com/Omarrivv/clean-code-user-api.git
 ```
 
 ### 7. Subir el código
@@ -79,7 +80,7 @@ best-practices, spring-framework, lombok, bean-validation
 
 ### **Repository Name:**
 ```
-crud-user-spring-boot
+clean-code-user-api
 ```
 
 ### **Description:**
