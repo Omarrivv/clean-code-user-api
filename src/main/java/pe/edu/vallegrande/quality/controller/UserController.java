@@ -1,68 +1,123 @@
 
 package pe.edu.vallegrande.quality.controller;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import pe.edu.vallegrande.quality.constants.ApplicationConstants;
+import pe.edu.vallegrande.quality.dto.CreateUserRequest;
+import pe.edu.vallegrande.quality.dto.SuccessResponse;
 import pe.edu.vallegrande.quality.model.User;
 import pe.edu.vallegrande.quality.service.UserService;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
-// Falta @RestControllerAdvice para errores, rutas inconsistentes, nombres poco claros
+/**
+ * Controlador REST para la gestión de usuarios.
+ * Aplicando inyección por constructor, nombres descriptivos y respuestas tipadas.
+ */
 @RestController
+@RequestMapping("/api/v1/users")
+@RequiredArgsConstructor
+@Slf4j
 public class UserController {
-
-    // Inyección por campo (mala práctica).
-    @SuppressWarnings("all")
-    public UserService service = new UserService();
-
-    @GetMapping("/listAll")
-    public List<User> a(){
-        // Lógica de presentación mezclada con negocio
-        System.out.println("Getting users..."); // mala práctica de logging
-        List<User> users = service.getAll();
-        if(users == null){
-            users = new ArrayList<>();
-        }
-        // Validación innecesaria y duplicada
-        if(users.size() == 0){
-            return users;
-        }
-        return users;
+    
+    private final UserService userService;
+    
+    /**
+     * Obtiene todos los usuarios
+     * @return Lista de usuarios
+     */
+    @GetMapping
+    public ResponseEntity<SuccessResponse<List<User>>> getAllUsers() {
+        log.info("Solicitada lista de todos los usuarios");
+        
+        List<User> users = userService.getAllUsers();
+        SuccessResponse<List<User>> response = new SuccessResponse<>(
+                ApplicationConstants.USERS_RETRIEVED_SUCCESSFULLY,
+                users,
+                ApplicationConstants.HTTP_OK
+        );
+        
+        return ResponseEntity.ok(response);
     }
-
-    @PostMapping("/createUserNow")
-    public Object b(@RequestBody Map payload){
-        // Validaciones dentro del controller, tipos sin genéricos
-        String name = (String) payload.get("name");
-        String email = (String) payload.get("email");
-        Integer age = payload.get("age") == null ? null : (Integer) payload.get("age");
-        if(name == null || name.equals("")){
-            return "name is required"; // Respuesta no tipada
-        }
-        User u = new User(null, name, email, age);
-        try{
-            return service.create(u);
-        }catch(Exception e){
-            e.printStackTrace(); // mala práctica
-            return e.getMessage();
-        }
+    
+    /**
+     * Crea un nuevo usuario
+     * @param createUserRequest Datos del usuario a crear
+     * @return Usuario creado
+     */
+    @PostMapping
+    public ResponseEntity<SuccessResponse<User>> createUser(@Valid @RequestBody CreateUserRequest createUserRequest) {
+        log.info("Solicitada creación de usuario con email: {}", createUserRequest.getEmail());
+        
+        User createdUser = userService.createUser(createUserRequest);
+        SuccessResponse<User> response = new SuccessResponse<>(
+                ApplicationConstants.USER_CREATED_SUCCESSFULLY,
+                createdUser,
+                ApplicationConstants.HTTP_CREATED
+        );
+        
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
-
-    @GetMapping("/user/{id}")
-    public Object getOne(@PathVariable String id){
-        Optional<User> u = service.find(id);
-        if(u.isPresent()){
-            return u.get();
-        }
-        return "not found";
+    
+    /**
+     * Obtiene un usuario por ID
+     * @param userId ID del usuario
+     * @return Usuario encontrado
+     */
+    @GetMapping("/{userId}")
+    public ResponseEntity<SuccessResponse<User>> getUserById(@PathVariable String userId) {
+        log.info("Solicitado usuario con ID: {}", userId);
+        
+        User user = userService.findUserById(userId);
+        SuccessResponse<User> response = new SuccessResponse<>(
+                ApplicationConstants.USER_RETRIEVED_SUCCESSFULLY,
+                user,
+                ApplicationConstants.HTTP_OK
+        );
+        
+        return ResponseEntity.ok(response);
     }
-
-    @DeleteMapping("/del/{id}")
-    public String delete(@PathVariable("id") String identifier){
-        boolean ok = service.remove(identifier);
-        if(ok){
-            return "ok";
-        }
-        return "fail";
+    
+    /**
+     * Elimina un usuario por ID
+     * @param userId ID del usuario a eliminar
+     * @return Confirmación de eliminación
+     */
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<SuccessResponse<String>> deleteUser(@PathVariable String userId) {
+        log.info("Solicitada eliminación de usuario con ID: {}", userId);
+        
+        userService.deleteUser(userId);
+        SuccessResponse<String> response = new SuccessResponse<>(
+                ApplicationConstants.USER_DELETED_SUCCESSFULLY,
+                "Usuario con ID " + userId + " eliminado",
+                ApplicationConstants.HTTP_OK
+        );
+        
+        return ResponseEntity.ok(response);
+    }
+    
+    /**
+     * Obtiene estadísticas de usuarios
+     * @return Estadísticas del sistema
+     */
+    @GetMapping("/statistics")
+    public ResponseEntity<SuccessResponse<Map<String, Object>>> getUserStatistics() {
+        log.info("Solicitadas estadísticas de usuarios");
+        
+        Map<String, Object> statistics = userService.getUserStatistics();
+        SuccessResponse<Map<String, Object>> response = new SuccessResponse<>(
+                "Estadísticas obtenidas exitosamente",
+                statistics,
+                ApplicationConstants.HTTP_OK
+        );
+        
+        return ResponseEntity.ok(response);
     }
 }
